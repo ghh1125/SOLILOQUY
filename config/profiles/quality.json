@@ -1,0 +1,84 @@
+{
+  "rung": "latent",
+  "models": {
+    "compressor": {
+      "dtype": "float32",
+      "max_context": 16384,
+      "allow_download": false
+    },
+    "receiver": {
+      "dtype": "float32",
+      "max_context": 16384,
+      "allow_download": false
+    }
+  },
+  "data": {
+    "format": "quality"
+  },
+  "seed": 7,
+  "sensing": {
+    "mode": "hybrid",
+    "batch_size": 4,
+    "soft_budget": 3,
+    "hard_budget": 2,
+    "normalizer": 0.1,
+    "directional": true,
+    "reading_epsilon": 0.1
+  },
+  "gate": {
+    "layers": 2,
+    "query_chunk": 32,
+    "decision_beta": 0.6931471805599453,
+    "body_beta": 2.0794415416798357
+  },
+  "latent": {
+    "steps": 6,
+    "top_k": 8,
+    "temperature": 1,
+    "direct_response": true,
+    "response_mix": 0.5
+  },
+  "selection": {
+    "orderings": 2,
+    "max_ranges": 16,
+    "max_candidates": 1,
+    "range_proposals": 1,
+    "styles_per_range": 1,
+    "risk_strength": 1.0,
+    "range_soft_checks": 2,
+    "condition_failed_plans": true,
+    "scope_profile": "standard"
+  },
+  "editing": {
+    "max_rounds": 8,
+    "rewrite_tokens": 1536,
+    "max_unchanged": 8,
+    "prompt_profile": "long_factual",
+    "output_budget_policy": "physical_capacity_complete_partition_v1",
+    "evidence_profile": "single_paragraph_sentence_fallback_v1"
+  },
+  "guard": {
+    "enabled": false,
+    "threshold": 0.1,
+    "max_rejections": 8,
+    "cumulative": true
+  },
+  "evaluation": {
+    "enabled": true,
+    "answer_tokens": 64,
+    "reader_profile": "standard"
+  },
+  "execution": {
+    "cache_branch": "copy",
+    "skip_redundant_sdpa": false,
+    "cpu_threads": 4,
+    "reuse_unchanged_state": true,
+    "compact_response": true,
+    "response_activation_storage": "cpu",
+    "full_coverage_windows": true,
+    "task_profile": "quality_choice_contextual_v1",
+    "response_profile": "native_choice_distribution_v1",
+    "latent_handoff": "body_context",
+    "runtime_profile": "quality_retained_v1"
+  }
+}

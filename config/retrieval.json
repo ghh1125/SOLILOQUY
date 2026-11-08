@@ -1,0 +1,32 @@
+{
+  "endpoint": "http://127.0.0.1:19207",
+  "index": "llminnerspeech-dpr-w100",
+  "elasticsearch_version": "8.15.0",
+  "top_k": 3,
+  "query_tokenizer": "llama-3.2-1b",
+  "max_query_tokens": 256,
+  "query_full_datasets": [
+    "cwq"
+  ],
+  "workers": 8,
+  "corpus_file": "raw/dpr/psgs_w100.tsv.gz",
+  "corpus_documents": 21015324,
+  "corpus_url": "https://dl.fbaipublicfiles.com/dpr/wikipedia_split/psgs_w100.tsv.gz",
+  "corpus_sha256": "c39b020c855a2b5c25ffef3abe4a3b6f9b829ad7dbc14ec3d163d34d7c53ea8d",
+  "flashrag_revision": "bcafb8dd07d453be3cbeeeb3f78be1841bddf92c",
+  "splits": {
+    "nq": "test",
+    "hotpotqa": "dev",
+    "triviaqa": "test",
+    "2wikimultihopqa": "dev",
+    "cwq": "dev"
+  },
+  "cwq_url": "https://www.dropbox.com/sh/7pkwkrfnwqhsnpo/AADH8beLbOUWxwvY_K38E3ADa/ComplexWebQuestions_dev.json?dl=1",
+  "cwq_sha256": "9f57bb8744b8a646b2c16cf555e72b75e70b334b3dba7205e78baf69658f741d",
+  "source_sha256": {
+    "nq": "843bebb083064abb6eb23751f2c8c187e5c448c23900b42ca92f91502a9b7488",
+    "hotpotqa": "434ec155867019396312f3d466ce3406c71fe8a2917f49f63bb646ec5ad2ff52",
+    "triviaqa": "8f0891dece17a6a6472c87bf0e8c555c80673853d8dc7780be4d47158ec85290",
+    "2wikimultihopqa": "b4d74d73d1cb3c0632c665a85e1e5060e3411968b807721618cfd2464fc905e3"
+  }
+}

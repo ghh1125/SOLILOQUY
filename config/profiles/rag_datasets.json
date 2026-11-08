@@ -1,0 +1,22 @@
+{
+  "nq": {
+    "max_rounds": 8,
+    "prompt_profile": "task_guided"
+  },
+  "hotpotqa": {
+    "max_rounds": 8,
+    "prompt_profile": "rag_evidence_links"
+  },
+  "triviaqa": {
+    "max_rounds": 8,
+    "prompt_profile": "task_guided"
+  },
+  "2wikimultihopqa": {
+    "max_rounds": 8,
+    "prompt_profile": "rag_identity_links"
+  },
+  "cwq": {
+    "max_rounds": 8,
+    "prompt_profile": "rag_evidence_links"
+  }
+}

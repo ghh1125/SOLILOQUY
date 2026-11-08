@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llminnerspeech"
+version = "0.2.0"
+description = "Frozen-model response-guided latent context compression"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.10", "transformers>=5.17,<6", "numpy>=2", "accelerate>=1.15", "tqdm", "huggingface-hub>=1.5"]
+
+[tool.setuptools]
+py-modules = ["main", "llminnerspeech"]
+
+[tool.setuptools.packages.find]
+include = ["src*", "config*", "dataset*"]
+
+[tool.setuptools.package-data]
+dataset = ["splits/*.json"]
+config = ["*.json", "profiles/*.json"]

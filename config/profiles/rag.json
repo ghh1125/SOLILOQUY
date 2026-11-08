@@ -1,0 +1,79 @@
+{
+  "rung": "latent",
+  "models": {
+    "compressor": {
+      "dtype": "float32",
+      "max_context": 16384,
+      "allow_download": false
+    },
+    "receiver": {
+      "dtype": "float32",
+      "max_context": 16384,
+      "allow_download": false
+    }
+  },
+  "data": {
+    "format": "rag"
+  },
+  "seed": 7,
+  "sensing": {
+    "mode": "hybrid",
+    "batch_size": 4,
+    "soft_budget": 3,
+    "hard_budget": 2,
+    "normalizer": 0.1,
+    "directional": true,
+    "reading_epsilon": 0.1
+  },
+  "gate": {
+    "layers": 2,
+    "query_chunk": 32,
+    "decision_beta": 0.6931471805599453,
+    "body_beta": 0.6931471805599453
+  },
+  "latent": {
+    "steps": 6,
+    "top_k": 8,
+    "temperature": 1,
+    "direct_response": true,
+    "response_mix": 0.5
+  },
+  "selection": {
+    "orderings": 2,
+    "max_ranges": 16,
+    "max_candidates": 1,
+    "range_proposals": 1,
+    "styles_per_range": 1,
+    "risk_strength": 1.0,
+    "range_soft_checks": 2,
+    "condition_failed_plans": true
+  },
+  "editing": {
+    "max_rounds": 8,
+    "rewrite_tokens": 1024,
+    "max_unchanged": 8,
+    "prompt_profile": "rag_evidence_links"
+  },
+  "guard": {
+    "enabled": false,
+    "threshold": 0.1,
+    "max_rejections": 8,
+    "cumulative": true
+  },
+  "evaluation": {
+    "enabled": true,
+    "answer_tokens": 64
+  },
+  "execution": {
+    "cache_branch": "copy",
+    "skip_redundant_sdpa": false,
+    "cpu_threads": 4,
+    "reuse_unchanged_state": true,
+    "compact_response": false,
+    "response_activation_storage": "device",
+    "task_profile": "rag_native_v1",
+    "response_profile": "native_soft_response",
+    "latent_handoff": "expression_replay",
+    "runtime_profile": "native"
+  }
+}

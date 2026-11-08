@@ -1,0 +1,18 @@
+{
+  "model_root": "models",
+  "data_root": "data",
+  "models": {
+    "llama-3.2-1b": "Llama-3.2-1B-Instruct",
+    "qwen3.5-4b": "Qwen3.5-4B",
+    "qwen3.5-9b": "Qwen3.5-9B",
+    "llama-3.1-8b": "Llama-3.1-8B-Instruct"
+  },
+  "datasets": {
+    "nq": "nq-evaluation.jsonl",
+    "hotpotqa": "hotpotqa-evaluation.jsonl",
+    "triviaqa": "triviaqa-evaluation.jsonl",
+    "2wikimultihopqa": "2wikimultihopqa-evaluation.jsonl",
+    "cwq": "cwq-evaluation.jsonl",
+    "quality": "QuALITY.v1.0.1.htmlstripped.dev"
+  }
+}
