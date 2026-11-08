@@ -52,11 +52,6 @@ LLMInnerSpeech/
 
 ## Installation and models
 
-The experiment environment uses Linux x86_64 and Python 3.11.16.
-`requirement.txt` lists the Python packages used in this environment with exact
-versions, including model acceleration, indirect dependencies, and build tools.
-PyTorch installs its low-level CUDA runtime dependencies automatically.
-
 ```bash
 git clone https://github.com/ghh1125/LLMInnerSpeech.git
 cd LLMInnerSpeech
