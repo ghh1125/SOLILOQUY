@@ -1,6 +1,6 @@
 {
   "endpoint": "http://127.0.0.1:19207",
-  "index": "llminnerspeech-dpr-w100",
+  "index": "soliloquy-dpr-w100",
   "elasticsearch_version": "8.15.0",
   "top_k": 3,
   "query_tokenizer": "llama-3.2-1b",

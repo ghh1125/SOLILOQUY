@@ -4,7 +4,7 @@ import re
 import string
 
 def extract_answer(text):
-    """Same gold-independent explicit-final-answer rule as LLMInnerSpeech."""
+    """Extract the explicit final answer without consulting the reference."""
     text=str(text).strip()
     matches=list(re.finditer(r"(?im)(?:^|\n)\s*(?:so\s+)?(?:the\s+|final\s+)?answer\s*(?:is\b|:)\s*",text))
     if not matches:

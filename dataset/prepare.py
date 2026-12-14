@@ -99,7 +99,7 @@ def prepare_rag(dataset, settings, data_paths, data_root, args):
     tokenizer = None
     if dataset not in settings["query_full_datasets"]:
         from transformers import AutoTokenizer
-        model_root = absolute(os.environ.get("LLMINNERSPEECH_MODEL_ROOT", data_paths["model_root"]))
+        model_root = absolute(os.environ.get("SOLILOQUY_MODEL_ROOT", data_paths["model_root"]))
         model = absolute(data_paths["models"][settings["query_tokenizer"]], model_root)
         tokenizer = AutoTokenizer.from_pretrained(model, local_files_only=True)
     count = min(args.limit, cwq.load_split()["count"]) if dataset == "cwq" else args.limit
@@ -164,7 +164,7 @@ def main():
     if args.limit < 1:
         parser.error("--limit must be positive")
     local_paths = paths()
-    data_root = absolute(os.environ.get("LLMINNERSPEECH_DATA_ROOT", local_paths["data_root"]))
+    data_root = absolute(os.environ.get("SOLILOQUY_DATA_ROOT", local_paths["data_root"]))
     if args.dataset in LONG_URLS:
         target = absolute(local_paths["datasets"][args.dataset], data_root)
         download(LONG_URLS[args.dataset], target)

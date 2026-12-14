@@ -1,4 +1,4 @@
-"""Load the existing LLMInnerSpeech JSONL format without copying or downloading data."""
+"""Load SOLILOQUY JSONL records without copying or downloading data."""
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -32,7 +32,7 @@ def load_examples(path, limit=None, offset=0, format='rag'):
                     hits=row["retrieval"].get("hit_ids",[])
                     if len(segments)!=3 or len(hits)!=3:
                         raise ValueError("RAG input must contain exactly three retrieved passages")
-                # Match LLMInnerSpeech exp.task_evaluation.joined_rag_document exactly.
+                # Preserve the passage order and zero-based numbering used in evaluation.
                 context = "\n".join(f"Passage {i}: {s['text']}" for i,s in enumerate(segments))
                 tasks = row["tasks"]
             else:

@@ -1,1 +1,1 @@
-"""Core components for LLMInnerSpeech."""
+"""Core components for SOLILOQUY."""

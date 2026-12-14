@@ -20,7 +20,7 @@ from dataset import load_examples
 from src.evaluation.metrics import f1, summarize
 
 def source_hash():
-    paths = [ROOT/"main.py", ROOT/"llminnerspeech.py"]
+    paths = [ROOT/"main.py", ROOT/"soliloquy.py"]
     for folder in ("src", "config", "dataset"):
         paths.extend((ROOT/folder).rglob("*.py"))
     paths.extend((ROOT/"config").glob("*.txt"))
@@ -243,5 +243,5 @@ def run(cfg,resume=False,*,model_pool=None):
     (outdir/'complete.json').write_text(json.dumps({'questions':len(done),**identity})+'\n',encoding='utf-8')
 
 if __name__ == "__main__":
-    from llminnerspeech import main
+    from soliloquy import main
     main()

@@ -1,1 +1,1 @@
-"""Evaluation components for LLMInnerSpeech."""
+"""Evaluation components for SOLILOQUY."""

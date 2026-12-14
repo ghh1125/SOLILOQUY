@@ -1,1 +1,1 @@
-"""Tasks components for LLMInnerSpeech."""
+"""Task adapters for SOLILOQUY."""

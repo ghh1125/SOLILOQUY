@@ -1,1 +1,1 @@
-"""Runtime components for LLMInnerSpeech."""
+"""Runtime components for SOLILOQUY."""

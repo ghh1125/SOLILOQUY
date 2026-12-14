@@ -26,8 +26,8 @@ def configure(dataset, model, limit, offset, output, device_count, compressor="q
         editing=json.loads((ROOT/"config/profiles/rag_datasets.json").read_text())[dataset]
         cfg["editing"].update(editing)
     p=paths()
-    mr=absolute(os.environ.get("LLMINNERSPEECH_MODEL_ROOT", p["model_root"]))
-    dr=absolute(os.environ.get("LLMINNERSPEECH_DATA_ROOT", p["data_root"]))
+    mr=absolute(os.environ.get("SOLILOQUY_MODEL_ROOT", p["model_root"]))
+    dr=absolute(os.environ.get("SOLILOQUY_DATA_ROOT", p["data_root"]))
     for role, name in (("compressor", compressor), ("receiver", model)):
         cfg["models"][role].update(path=str(absolute(p["models"][name],mr)),device="cuda:0")
     if device_count==2 and model!=compressor:

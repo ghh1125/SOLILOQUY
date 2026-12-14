@@ -1,1 +1,1 @@
-"""Utils components for LLMInnerSpeech."""
+"""Text and file utilities for SOLILOQUY."""

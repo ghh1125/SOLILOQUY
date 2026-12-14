@@ -1,11 +1,11 @@
-# LLMInnerSpeech
+# SOLILOQUY
 
 ## Directory
 
 ```text
-LLMInnerSpeech/
+SOLILOQUY/
 ├── main.py                     # Unified command-line entry
-├── llminnerspeech.py            # Experiment execution and result export
+├── soliloquy.py                # Experiment execution and result export
 ├── config/                     # Paths, retrieval and task settings
 │   ├── paths.json
 │   ├── retrieval.json
@@ -53,11 +53,11 @@ LLMInnerSpeech/
 ## Installation and models
 
 ```bash
-git clone https://github.com/ghh1125/LLMInnerSpeech.git
-cd LLMInnerSpeech
+git clone https://github.com/ghh1125/SOLILOQUY.git
+cd SOLILOQUY
 
-conda create -n LLMInnerSpeech python=3.11.16 -y
-conda activate LLMInnerSpeech
+conda create -n SOLILOQUY python=3.11.16 -y
+conda activate SOLILOQUY
 pip install -r requirement.txt
 ```
 
@@ -78,7 +78,8 @@ Official checkpoints: [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B),
 The default compressor is Qwen3.5-9B; `--compressor` independently selects
 `qwen3.5-9b` or `llama-3.1-8b`. `--model` selects the receiver.
 
-Existing installations can set paths once in `config/paths.json`.
+Set local paths in `config/paths.json` or override the model and data roots
+with `SOLILOQUY_MODEL_ROOT` and `SOLILOQUY_DATA_ROOT`.
 Model files, datasets and generated results remain local; only directory
 placeholders are tracked. Experiment execution uses local checkpoints offline.
 
@@ -94,13 +95,16 @@ in `data/raw/dpr/`. Configure the Elasticsearch endpoint in
 `config/retrieval.json` (default: `http://127.0.0.1:19207`). Start the service:
 
 ```bash
-docker run -d --name llminnerspeech-bm25 \
+docker run -d --name soliloquy-bm25 \
   -p 127.0.0.1:19207:9200 \
   -e discovery.type=single-node -e xpack.security.enabled=false \
   -e ES_JAVA_OPTS='-Xms4g -Xmx4g' \
-  -v llminnerspeech-bm25-data:/usr/share/elasticsearch/data \
+  -v soliloquy-bm25-data:/usr/share/elasticsearch/data \
   docker.elastic.co/elasticsearch/elasticsearch:8.15.0
 ```
+
+To reuse an existing BM25 index, keep its Docker volume and set `index` in
+`config/retrieval.json` to the existing index name.
 
 ### 2. Download datasets
 
@@ -219,14 +223,14 @@ python main.py --dataset quality --model qwen3.5-9b
 
 `--dataset` automatically selects the internal settings. Receivers:
 `llama-3.2-1b`, `qwen3.5-4b`, `qwen3.5-9b`.
-Commands run LLMInnerSpeech with all eight rounds, GPU 0, and the first 1000 questions
+Commands run SOLILOQUY with all eight rounds, GPU 0, and the first 1000 questions
 (or all available questions if fewer).
 
 ```bash
-# LLMInnerSpeech with all eight rounds scored
+# SOLILOQUY with all eight rounds scored
 python main.py --dataset quality --model llama-3.2-1b --gpus 0
 
-# Resume without recomputing completed results
+# Resume with the same code revision and configuration
 python main.py --dataset quality --model llama-3.2-1b --gpus 0 --resume
 
 # Choose a slice and output directory
