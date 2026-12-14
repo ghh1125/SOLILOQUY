@@ -53,7 +53,6 @@ SOLILOQUY/
 ## Installation and models
 
 ```bash
-git clone https://github.com/ghh1125/SOLILOQUY.git
 cd SOLILOQUY
 
 conda create -n SOLILOQUY python=3.11.16 -y
